@@ -1,4 +1,14 @@
 const DB = 'qr-morph-assets';
+
+export function decodeEmbeddedLogo(dataUrl: string): File {
+  const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(dataUrl);
+  if (!match) throw new Error('Logo proyek harus berupa data gambar tertanam.');
+  const bytes = Uint8Array.from(atob(match[2]), char => char.charCodeAt(0));
+  return new File([bytes], `imported-logo.${match[1] === 'jpeg' ? 'jpg' : match[1]}`, {
+    type: `image/${match[1]}`
+  });
+}
+
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB, 1);
