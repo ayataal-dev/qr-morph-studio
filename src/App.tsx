@@ -30,7 +30,7 @@ import { buildQRSVG, contrastRatio, createMatrix, downloadCanvas, downloadText, 
 import { advanceMorph, smoothstep } from './engine/morph';
 import { generateModel, MODELS } from './engine/models';
 import { exportVoxelsToGLB } from './engine/glb';
-import { loadLogo, saveLogo, validateLogo } from './engine/logo';
+import { decodeEmbeddedLogo, loadLogo, saveLogo, validateLogo } from './engine/logo';
 import { getSupportedVideoMime, recordMorphLoop } from './engine/video';
 import { defaultProject, type MorphStyle, type ObjectCategory, type ObjectId, type Project, type QRPattern } from './types';
 import { projectSchema, useEditor } from './store';
@@ -535,9 +535,7 @@ export default function App() {
       const source = JSON.parse(await file.text()) as { project?: unknown; logoDataUrl?: string };
       const parsed = projectSchema.parse(source.project ?? source) as Project;
       if (source.logoDataUrl) {
-        const response = await fetch(source.logoDataUrl);
-        const logo = new File([await response.blob()], 'imported-logo.png', { type: 'image/png' });
-        const clean = await validateLogo(logo);
+        const clean = await validateLogo(decodeEmbeddedLogo(source.logoDataUrl));
         const id = crypto.randomUUID();
         await saveLogo(id, clean);
         parsed.logo.assetId = id;

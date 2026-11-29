@@ -7,8 +7,19 @@ import { advanceMorph, createMorphSlots, smootherstep, smoothstep } from './morp
 import { getSupportedVideoMime, recordMorphLoop } from './video';
 import { defaultProject } from '../types';
 import { projectSchema } from '../store';
+import { decodeEmbeddedLogo } from './logo';
 
 describe('QR dan morph', () => {
+  it('hanya menerima logo proyek yang tertanam, tanpa mengambil URL luar', async () => {
+    expect(() => decodeEmbeddedLogo('https://example.com/logo.png')).toThrow(/tertanam/);
+    expect(() => decodeEmbeddedLogo('data:image/svg+xml;base64,PHN2Zz4=')).toThrow(/tertanam/);
+    const logo = decodeEmbeddedLogo('data:image/png;base64,iVBORw0KGgo=');
+    expect(logo.type).toBe('image/png');
+    expect(new Uint8Array(await logo.arrayBuffer())).toEqual(
+      new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+    );
+  });
+
   it('menghasilkan matriks asli untuk URL dan Unicode', () => {
     const url = createMatrix('https://qr-morph.test', 'M');
     const unicode = createMatrix('Halo, dunia 世界', 'M');
