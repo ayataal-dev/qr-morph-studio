@@ -35,8 +35,20 @@ Folder `dist/` dapat diunggah ke static hosting. Aplikasi ini tidak memerlukan b
 - Ekspor **QR PNG**, **QR SVG vektor**, **Artwork PNG**, **Video morph WebM**, **Model 3D (.glb)**, dan proyek **JSON** portabel termasuk logo.
 - Autosave konfigurasi ke localStorage, undo/redo (50 snapshot), editor responsif.
 
+## Pengujian kamera fisik
+
+[@haciatech melaporkan satu uji awal](https://github.com/ayataal-dev/qr-morph-studio/issues/1#issuecomment-7252821513) pada tampilan QR 2D di mode Scan. Ini adalah laporan penguji, bukan hasil benchmark atau jaminan kompatibilitas perangkat.
+
+| Kasus | Perangkat dan pemindai | Hasil yang dilaporkan | Detail yang belum dicatat |
+| --- | --- | --- | --- |
+| Tautan web pada tampilan Scan | Android 15, pemindai bawaan | QR terbaca; hasil pindai dilaporkan sama dengan input | Model ponsel, ECC, gaya modul, dan payload input lengkap |
+
+Ekspor QR PNG/SVG, teks panjang, QR berlogo, dan kondisi cetak masih perlu diuji dengan kamera fisik. [Issue #1](https://github.com/ayataal-dev/qr-morph-studio/issues/1) tetap menjadi tempat pencatatan hasil uji tambahan.
+
+
+
 ## Batasan
 
-Status “Valid lokal” berarti hasil render berhasil didekode oleh `jsQR`, bukan jaminan semua kamera dan kondisi cetak. Pengujian kamera fisik dan benchmark perangkat belum dilakukan. Ekspor artwork dan preview 3D memerlukan WebGL. Impor proyek mendukung `schemaVersion: 1` saja. Ekspor video memerlukan dukungan `MediaRecorder` + `captureStream` (umumnya Chromium/Firefox; Safari/iOS dapat berbeda), menghasilkan rekaman 960 × 960 berisi jeda Scan, morph, putaran objek, dan kembali ke Scan. Video adalah rekaman preview dekoratif, bukan jaminan bahwa frame objek dapat dipindai.
+Status “Valid lokal” berarti hasil render berhasil didekode oleh `jsQR`, bukan jaminan semua kamera dan kondisi cetak. Satu laporan uji kamera fisik pada tampilan Scan tersedia di atas; validasi lintas perangkat dan benchmark belum dilakukan. Ekspor artwork dan preview 3D memerlukan WebGL. Impor proyek mendukung `schemaVersion: 1` saja. Ekspor video memerlukan dukungan `MediaRecorder` + `captureStream` (umumnya Chromium/Firefox; Safari/iOS dapat berbeda), menghasilkan rekaman 960 × 960 berisi jeda Scan, morph, putaran objek, dan kembali ke Scan. Video adalah rekaman preview dekoratif, bukan jaminan bahwa frame objek dapat dipindai.
 
 Semua payload dan gambar diproses dalam browser; aplikasi tidak mengunjungi URL yang dimasukkan. Tidak ada analytics atau API eksternal saat aplikasi dijalankan.
